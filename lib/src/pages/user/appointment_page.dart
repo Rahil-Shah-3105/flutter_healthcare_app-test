@@ -44,15 +44,19 @@ class _AppointmentPageState extends State<AppointmentPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     appointmentViewModel = Provider.of<AppointmentViewModel>(context);
     doctorViewModel = Provider.of<DoctorViewModel>(context);
+	print("[DEBUG] build(context=${context}): appointmentViewModel → ${appointmentViewModel}");
     return Scaffold(
       key: _scaffoldKey,
       appBar: AppBar(
@@ -75,6 +79,7 @@ class _AppointmentPageState extends State<AppointmentPage> {
   }
 
   Widget body(BuildContext context) {
+	print("[DEBUG] >>> Entering body(context=${context})");
     return Container(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height - 55,
@@ -260,31 +265,40 @@ class _AppointmentPageState extends State<AppointmentPage> {
                 );
               }),
         ));
+		print("[DEBUG] <<< Exiting body(context=${context})");
   }
 
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     id = customerInfo.getString('id');
+	print("[DEBUG] getCustomerInfo(context=${context}): id → ${id}");
     userType = customerInfo.getString('userType');
 
+	print("[DEBUG] getCustomerInfo(context=${context}): userType → ${userType}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
     if (id != null) {
       getAllAppointment(context);
     }
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
   }
 
   void getAllAppointment(BuildContext context) async {
+	print("[DEBUG] >>> Entering getAllAppointment(context=${context})");
     print(id);
     List<ViewAppointment> viewAppointment =
         await appointmentViewModel.getAllAppointment(id, userType);
 
     if (viewAppointment != null) {
       appointmentList.clear();
+	print("[DEBUG] <<< Exiting getAllAppointment(context=${context})");
       if (viewAppointment.length > 0) {
         setState(() {
           viewAppointment.forEach((element) {
             appointmentList.add(element);
           });
           isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
         });
       } else {
         setState(() {
@@ -296,6 +310,7 @@ class _AppointmentPageState extends State<AppointmentPage> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
             width: MediaQuery.of(context).size.width,
@@ -338,6 +353,7 @@ class _AppointmentPageState extends State<AppointmentPage> {
   }
 
   Widget notFound(BuildContext context) {
+	print("[DEBUG] >>> Entering notFound(context=${context})");
     return isNotFound
         ? Container(
             width: MediaQuery.of(context).size.width,
@@ -380,20 +396,24 @@ class _AppointmentPageState extends State<AppointmentPage> {
   }
 
   Color definceColor(String status) {
+	print("[DEBUG] >>> Entering definceColor(status=${status})");
     Color color;
     if (status == 'Upcoming') {
       color = ColorResources.skyBlue;
     } else if (status == 'Cancelled') {
+	print("[DEBUG] definceColor(status=${status}): color → ${color}");
       color = ColorResources.lightOrange;
     } else if (status == 'Completed') {
       color = ColorResources.themered;
     } else {
       color = ColorResources.white;
     }
+	print("[DEBUG] <<< Exiting definceColor(status=${status})");
     return color;
   }
 
   void openConfirmationDialog(BuildContext context, String id) {
+	print("[DEBUG] >>> Entering openConfirmationDialog(context=${context},id=${id})");
     showDialog(
         context: context,
         builder: (context) {
@@ -564,10 +584,12 @@ class _AppointmentPageState extends State<AppointmentPage> {
               ),
             );
           });
+		print("[DEBUG] >>> Entering StatefulBuilder()");
         });
   }
 
   void cancelAppointment(BuildContext context, String id) async {
+	print("[DEBUG] >>> Entering cancelAppointment(context=${context},id=${id})");
     Navigator.pop(context);
     setState(() {
       isLoading = true;

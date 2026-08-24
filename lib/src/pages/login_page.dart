@@ -27,7 +27,9 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   final userValueHolder = TextEditingController();
@@ -37,6 +39,7 @@ class _LoginPageState extends State<LoginPage> {
   String password = "";
 
   checkUserField() {
+	print("[DEBUG] >>> Entering checkUserField()");
     if (userValueHolder.text.isEmpty) {
       showSnakbar(context, 'Please input your email');
     } else if (!RegExp(

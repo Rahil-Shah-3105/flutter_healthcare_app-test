@@ -16,13 +16,18 @@ class _CartPageState extends State<CartPage> with TickerProviderStateMixin {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
     _tabController = new TabController(length: 3,vsync: this);
 
+print("[DEBUG] initState(): _tabController → ${_tabController}");
   }
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       body: CustomScrollView(
         slivers: <Widget>[

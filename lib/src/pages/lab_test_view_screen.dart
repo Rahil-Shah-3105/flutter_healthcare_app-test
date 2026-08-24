@@ -25,13 +25,17 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     labTestViewModel = Provider.of<LabTestViewModel>(context);
+	print("[DEBUG] build(context=${context}): labTestViewModel → ${labTestViewModel}");
     return Scaffold(
       key: _scaffoldKey,
       appBar: AppBar(
@@ -60,6 +64,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
   }
 
   Widget body(BuildContext context) {
+	print("[DEBUG] >>> Entering body(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height-55,
@@ -225,21 +230,29 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
         }),
       )
     );
+	print("[DEBUG] <<< Exiting body(context=${context})");
   }
   void getCustomerInfo(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     userId = customerInfo.getString('id');
     if(userId != null){
+	print("[DEBUG] getCustomerInfo(context=${context}): userId → ${userId}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
       getAllLabTest(context);
     }
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
   }
 
   void getAllLabTest(BuildContext context) async{
+	print("[DEBUG] >>> Entering getAllLabTest(context=${context})");
     print(userId);
     List<LabTestByUser> labTestByUser = await labTestViewModel.getAllLabTestByUser(userId);
+	print("[DEBUG] getAllLabTest(context=${context}): labTestByUser → ${labTestByUser}");
 
     if(labTestByUser != null){
       labTestByUserList.clear();
+	print("[DEBUG] <<< Exiting getAllLabTest(context=${context})");
       if(labTestByUser.length > 0) {
         setState(() {
           labTestByUser.forEach((element) {
@@ -247,6 +260,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
 
           });
           isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
         });
       }else{
         setState(() {
@@ -260,6 +274,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -302,6 +317,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
   }
 
   Widget notFound(BuildContext context) {
+	print("[DEBUG] >>> Entering notFound(context=${context})");
     return isNotFound
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -344,20 +360,24 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
   }
 
   Color definceColor(String status) {
+	print("[DEBUG] >>> Entering definceColor(status=${status})");
     Color color;
     if(status == 'Pending'){
       color = ColorResources.skyBlue;
     }else if(status == 'Cancel'){
+	print("[DEBUG] definceColor(status=${status}): color → ${color}");
       color = ColorResources.lightOrange;
     }else if(status == 'Completed'){
       color = ColorResources.themered;
     }else {
       color = ColorResources.white;
     }
+	print("[DEBUG] <<< Exiting definceColor(status=${status})");
     return color;
   }
 
   void openConfirmationDialog(BuildContext context, String id, String testid, String testcatid,) {
+	print("[DEBUG] >>> Entering openConfirmationDialog(context=${context},id=${id},testid=${testid},testcatid=${testcatid})");
     showDialog(
         context: context,
         builder: (context) {
@@ -436,6 +456,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
   }
 
   void openModificationDialog(BuildContext context, String id, String testid, String testcatid, String testamount, String samplecollectdate, String samplecollecttime, String paymenttype,) {
+	print("[DEBUG] >>> Entering openModificationDialog(context=${context},id=${id},testid=${testid},testcatid=${testcatid},testamount=${testamount},samplecollectdate=${samplecollectdate},samplecollecttime=${samplecollecttime},paymenttype=${paymenttype})");
     showDialog(
         context: context,
         builder: (context) {
@@ -510,10 +531,12 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
               ),
             );
           });
+		print("[DEBUG] >>> Entering StatefulBuilder()");
         });
   }
 
   void cancelAppointment(BuildContext context, String id, String testid, String testcatid,) async{
+	print("[DEBUG] >>> Entering cancelAppointment(context=${context},id=${id},testid=${testid},testcatid=${testcatid})");
     Navigator.pop(context);
     setState(() {
       isLoading = true;
@@ -526,6 +549,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
     }
   }
   void modfifyAppointment(BuildContext context, String id, String testid, String testcatid, String testamount, String samplecollectdate, String samplecollecttime, String paymenttype,) async{
+	print("[DEBUG] >>> Entering modfifyAppointment(context=${context},id=${id},testid=${testid},testcatid=${testcatid},testamount=${testamount},samplecollectdate=${samplecollectdate},samplecollecttime=${samplecollecttime},paymenttype=${paymenttype})");
     Navigator.pop(context);
     Navigator.push(
         context, MaterialPageRoute(builder: (_) => LabTestPage(
@@ -536,6 +560,7 @@ class _LabTestViewPageState extends State<LabTestViewPage> {
       sampleCollectDate: samplecollectdate,
       sampleCollectTime: samplecollecttime,
       paymentType: paymenttype,)));
+	print("[DEBUG] <<< Exiting modfifyAppointment(context=${context},id=${id},testid=${testid},testcatid=${testcatid},testamount=${testamount},samplecollectdate=${samplecollectdate},samplecollecttime=${samplecollecttime},paymenttype=${paymenttype})");
   }
 
 

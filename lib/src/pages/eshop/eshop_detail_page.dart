@@ -36,17 +36,22 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     super.initState();
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     eShopViewModel = Provider.of<EShopViewModel>(context);
+	print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
     if(isFirst){
 
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
 
     }
@@ -111,9 +116,12 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
         ),
       ),
     );
+	print("[DEBUG] <<< Exiting build(context=${context})");
   }
 
   Widget _appbar() {
+	print("[DEBUG] >>> Entering _appbar()");
+	print("[DEBUG] <<< Exiting _appbar()");
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
@@ -216,6 +224,8 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
 
 
   Widget priceText(BuildContext context) {
+	print("[DEBUG] >>> Entering priceText(context=${context})");
+	print("[DEBUG] <<< Exiting priceText(context=${context})");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -244,6 +254,8 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
   }
 
   Widget productDetails(BuildContext context) {
+	print("[DEBUG] >>> Entering productDetails(context=${context})");
+	print("[DEBUG] <<< Exiting productDetails(context=${context})");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -328,6 +340,7 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -369,15 +382,18 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
         : Text('');
   }
   void showSnakbar(BuildContext context, String message) {
+	print("[DEBUG] >>> Entering showSnakbar(context=${context},message=${message})");
     Scaffold.of(context).showSnackBar(new SnackBar(
         backgroundColor: ColorResources.themered,
         content: new Text(
           message,
           style: TextStyle(color: ColorResources.white),
         )));
+		print("[DEBUG] <<< Exiting showSnakbar(context=${context},message=${message})");
   }
 
   void saveToDb(BuildContext context) async{
+	print("[DEBUG] >>> Entering saveToDb(context=${context})");
     setState(() {
       isLoading = false;
     });
@@ -393,32 +409,41 @@ class _EshopDetailPageState extends State<EshopDetailPage> {
       showSnakbar(context, response.message);
       setState(() {
         isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
 
     }
   }
 
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     userId = customerInfo.getString('id');
     if(userId != null){
+	print("[DEBUG] getCustomerInfo(context=${context}): userId → ${userId}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
       getCartProduct(context);
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
     }
 
   }
 
   void getCartProduct(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCartProduct(context=${context})");
     List<Cart> carts = await eShopViewModel.getCart(userId);
 
+	print("[DEBUG] getCartProduct(context=${context}): carts → ${carts}");
     if(carts != null){
 
       cartList.clear();
+	print("[DEBUG] <<< Exiting getCartProduct(context=${context})");
       carts.forEach((cart) {
         setState(() {
           cartList.add(cart);
           if(cart.productid == widget.medicineListdata.id){
             isFound = true;
           }
+		print("[DEBUG] >>> Entering setState()");
         });
       });
     }

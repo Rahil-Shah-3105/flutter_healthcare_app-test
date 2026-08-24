@@ -36,15 +36,20 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     appointmentViewModel = Provider.of<AppointmentViewModel>(context);
     eShopViewModel = Provider.of<EShopViewModel>(context);
 
+	print("[DEBUG] build(context=${context}): appointmentViewModel → ${appointmentViewModel}");
+	print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
     return Scaffold(
       body: Container(
         width: MediaQuery.of(context).size.width,
@@ -79,6 +84,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget summary(BuildContext context) {
+	print("[DEBUG] >>> Entering summary(context=${context})");
+	print("[DEBUG] <<< Exiting summary(context=${context})");
     return Container(
       height: 70,
       width: MediaQuery.of(context).size.width,
@@ -194,6 +201,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget body(BuildContext context) {
+	print("[DEBUG] >>> Entering body(context=${context})");
+	print("[DEBUG] <<< Exiting body(context=${context})");
     return Container(
       
           height: MediaQuery.of(context).size.height-200 ,
@@ -424,6 +433,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   void getCustomerInfo(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     setState(() {
       userId = customerInfo.getString('id');
@@ -434,30 +444,38 @@ class _HomePageState extends State<HomePage> {
         getAllAppointment(context);
         getCartProduct(context);
       }
+	print("[DEBUG] >>> Entering setState(userId=${userId})");
     });
   }
 
   void getAllAppointment(BuildContext context) async {
+print("[DEBUG] >>> Entering getAllAppointment(context=${context})");
 
     List<ViewAppointment> viewAppointment =
     await appointmentViewModel.getAllAppointment(userId, usertype);
 
     if (viewAppointment != null) {
+	print("[DEBUG] <<< Exiting getAllAppointment(context=${context})");
       print(viewAppointment.length);
       setState(() {
         appointmentCount = viewAppointment.length;
+		print("[DEBUG] >>> Entering setState(appointmentCount=${appointmentCount})");
       });
     }
   }
 
   void getCartProduct(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCartProduct(context=${context})");
     List<Cart> carts = await eShopViewModel.getCart(userId);
 
+	print("[DEBUG] getCartProduct(context=${context}): carts → ${carts}");
     if(carts != null){
       cartList.clear();
+	print("[DEBUG] <<< Exiting getCartProduct(context=${context})");
       carts.forEach((cart) {
         setState(() {
           cartList.add(cart);
+		print("[DEBUG] >>> Entering setState()");
         });
       });
     }

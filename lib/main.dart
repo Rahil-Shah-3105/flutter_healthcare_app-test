@@ -12,6 +12,7 @@ import 'package:flutter_healthcare_app/src/viewModel/service_view_model.dart';
 import 'package:provider/provider.dart';
 
 void main() {
+print("[DEBUG] >>> Entering main()");
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(
@@ -38,11 +39,14 @@ void main() {
     ],
     child: MyApp(),
   ));
+print("[DEBUG] <<< Exiting main()");
 }
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return MaterialApp(
       title: 'Health Care',
       theme: AppTheme.lightTheme,

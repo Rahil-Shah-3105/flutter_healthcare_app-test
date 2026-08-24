@@ -9,6 +9,8 @@ class NotificationPage extends StatefulWidget {
 class _NotificationPageState extends State<NotificationPage> {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       backgroundColor: Theme.of(context).backgroundColor,
       appBar: AppBar(
@@ -37,6 +39,8 @@ class _NotificationPageState extends State<NotificationPage> {
   }
 
   Widget recentItem(BuildContext context) {
+	print("[DEBUG] >>> Entering recentItem(context=${context})");
+	print("[DEBUG] <<< Exiting recentItem(context=${context})");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -252,6 +256,8 @@ class _NotificationPageState extends State<NotificationPage> {
   }
 
   Widget missedItem(BuildContext context) {
+	print("[DEBUG] >>> Entering missedItem(context=${context})");
+	print("[DEBUG] <<< Exiting missedItem(context=${context})");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

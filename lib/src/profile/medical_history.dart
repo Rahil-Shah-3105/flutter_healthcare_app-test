@@ -17,6 +17,8 @@ class _MedicalHistoryState extends State<MedicalHistory> {
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorResources.themered,
@@ -37,6 +39,7 @@ class _MedicalHistoryState extends State<MedicalHistory> {
   }
 
   contactBody(BuildContext context) {
+	print("[DEBUG] >>> Entering contactBody(context=${context})");
     return SafeArea(
       child: SingleChildScrollView(
         child: Padding(
@@ -219,6 +222,7 @@ class _MedicalHistoryState extends State<MedicalHistory> {
               onTap: () {
                 setState(() {
                   isMedicineTaken = false;
+				print("[DEBUG] >>> Entering setState(isMedicineTaken=${isMedicineTaken})");
                 });
               },
               child: Container(
@@ -311,6 +315,7 @@ class _MedicalHistoryState extends State<MedicalHistory> {
               onTap: () {
                 setState(() {
                   isDrugSensitivity = false;
+				print("[DEBUG] >>> Entering setState(isDrugSensitivity=${isDrugSensitivity})");
                 });
               },
               child: Container(
@@ -386,9 +391,11 @@ class _MedicalHistoryState extends State<MedicalHistory> {
     ),)
     ,
     );
+	print("[DEBUG] <<< Exiting contactBody(context=${context})");
   }
 
   Widget choronicIlnessWidget(BuildContext context) {
+	print("[DEBUG] >>> Entering choronicIlnessWidget(context=${context})");
     return Column(
       children: [
         Container(
@@ -442,19 +449,23 @@ class _MedicalHistoryState extends State<MedicalHistory> {
         )
       ],
     );
+	print("[DEBUG] <<< Exiting choronicIlnessWidget(context=${context})");
   }
 
   void addIll() {
+	print("[DEBUG] >>> Entering addIll()");
     if(illNameController.text.isNotEmpty){
       setState(() {
         illnessList.add(illNameController.text);
         illNameController.clear();
+		print("[DEBUG] >>> Entering setState()");
       });
 
     }
   }
 
   void removeItem(BuildContext context, String illness) {
+	print("[DEBUG] >>> Entering removeItem(context=${context},illness=${illness})");
     setState(() {
       illnessList.remove(illness);
 

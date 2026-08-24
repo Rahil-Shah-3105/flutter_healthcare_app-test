@@ -9,6 +9,8 @@ class DeliveryHomePage extends StatefulWidget {
 class _DeliveryHomePageState extends State<DeliveryHomePage> {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       backgroundColor: Theme.of(context).backgroundColor,
       appBar: AppBar(
@@ -56,6 +58,7 @@ class _DeliveryHomePageState extends State<DeliveryHomePage> {
   }
 
   Widget deliveryRequest(BuildContext context) {
+	print("[DEBUG] >>> Entering deliveryRequest(context=${context})");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -244,5 +247,6 @@ class _DeliveryHomePageState extends State<DeliveryHomePage> {
         )
       ],
     );
+	print("[DEBUG] <<< Exiting deliveryRequest(context=${context})");
   }
 }

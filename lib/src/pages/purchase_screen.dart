@@ -21,12 +21,15 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     eShopViewModel = Provider.of<EShopViewModel>(context);
     return Scaffold(
       appBar: AppBar(
@@ -51,6 +54,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             child: ListView.builder(
                 itemCount: orderList != null ? orderList.length:0,
                 itemBuilder: (context,index){
+				print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
               return Padding(
                 padding: const EdgeInsets.only(bottom:5.0),
                 child: GestureDetector(
@@ -127,9 +131,11 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         ],
       ),
     );
+	print("[DEBUG] <<< Exiting build(context=${context})");
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -171,6 +177,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         : Text('');
   }
   Widget notFoundWidget(BuildContext context) {
+	print("[DEBUG] >>> Entering notFoundWidget(context=${context})");
     return notFound
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -198,31 +205,39 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
   }
 
   void getAllOrder(BuildContext context) async{
+	print("[DEBUG] >>> Entering getAllOrder(context=${context})");
     List<Order> orders = await eShopViewModel.getAllOrder(userId);
     if(orders != null){
+	print("[DEBUG] getAllOrder(context=${context}): orders → ${orders}");
 
       if(orders.length >0) {
+		print("[DEBUG] <<< Exiting getAllOrder(context=${context})");
         orders.forEach((element) {
           setState(() {
             orderList.add(element);
             isLoading = false;
             notFound = false;
+			print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
           });
         });
         setState(() {
           orderList.toSet();
+		print("[DEBUG] >>> Entering setState()");
         });
       }else{
         setState(() {
           notFound = true;
           isLoading = false;
+		print("[DEBUG] >>> Entering setState(notFound=${notFound})");
         });
       }
     }
   }
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     userId = customerInfo.getString('id');
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
     if(userId != null){
       setState(() {
         getAllOrder(context);

@@ -27,14 +27,18 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     eShopViewModel = Provider.of<EShopViewModel>(context);
+	print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorResources.themered,
@@ -64,6 +68,8 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
   }
 
   Widget chargeBox(BuildContext context) {
+	print("[DEBUG] >>> Entering chargeBox(context=${context})");
+	print("[DEBUG] <<< Exiting chargeBox(context=${context})");
     return Align(
       alignment: Alignment.topRight,
       child: Padding(
@@ -122,6 +128,7 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
   }
 
   cartListItem(BuildContext context) {
+	print("[DEBUG] >>> Entering cartListItem(context=${context})");
     return ListView.builder(
         itemCount: cartList != null ? cartList.length : 0,
         itemBuilder: (context, index) {
@@ -213,6 +220,7 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
                                 cartList[index].productprice,
                                 qunatityList[index].toString(),
                                 userId);
+								print("[DEBUG] >>> Entering setState()");
                           });
                           getTotalPrice();
                         }
@@ -321,17 +329,23 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
             ],
           );
         });
+		print("[DEBUG] <<< Exiting cartListItem(context=${context})");
   }
 
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     userId = customerInfo.getString('id');
     if (userId != null) {
+	print("[DEBUG] getCustomerInfo(context=${context}): userId → ${userId}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
       getCartProduct(context);
     }
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
             width: MediaQuery.of(context).size.width,
@@ -374,14 +388,18 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
   }
 
   void getCartProduct(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCartProduct(context=${context})");
     List<Cart> carts = await eShopViewModel.getCart(userId);
 
+	print("[DEBUG] getCartProduct(context=${context}): carts → ${carts}");
+	print("[DEBUG] <<< Exiting getCartProduct(context=${context})");
     if (carts != null) {
 
 
 
       setState(() {
         isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
       cartList.clear();
       carts.forEach((cart) {
@@ -397,6 +415,7 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
         }
         setState(() {
           totalPrice = total;
+		print("[DEBUG] >>> Entering setState(totalPrice=${totalPrice})");
         });
       }
 
@@ -409,10 +428,13 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
   }
 
   void getTotalPrice() {
+	print("[DEBUG] >>> Entering getTotalPrice()");
     var total = 0.0;
     if (cartList != null) {
+	print("[DEBUG] getTotalPrice(): total → ${total}");
       for (int i = 0; i < cartList.length; i++) {
         total += double.parse(cartList[i].productprice) * qunatityList[i];
+		print("[DEBUG] <<< Exiting getTotalPrice()");
       }
       setState(() {
         totalPrice = total;
@@ -451,8 +473,10 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
   }
 
   void sendToCheckout(BuildContext context) async {
+	print("[DEBUG] >>> Entering sendToCheckout(context=${context})");
     List<Cart> carts = await eShopViewModel.getCart(userId);
 
+	print("[DEBUG] sendToCheckout(context=${context}): carts → ${carts}");
     if (carts != null) {
       PlaceOrder placeOrder =
           new PlaceOrder(userId: userId, productList: carts);
@@ -461,9 +485,11 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
           MaterialPageRoute(
               builder: (_) => CheckoutPage(placeOrder, totalPrice)));
     }
+	print("[DEBUG] <<< Exiting sendToCheckout(context=${context})");
   }
 
   void openConfirmationDialog(BuildContext context, Cart cartitem) {
+	print("[DEBUG] >>> Entering openConfirmationDialog(context=${context},cartitem=${cartitem})");
     showDialog(
         context: context,
         builder: (context) {
@@ -537,10 +563,12 @@ class _EshopCartScreenState extends State<EshopCartScreen> {
               ),
             );
           });
+		print("[DEBUG] >>> Entering StatefulBuilder()");
         });
   }
 
   void removeItem(BuildContext context, Cart cartitem) async {
+	print("[DEBUG] >>> Entering removeItem(context=${context},cartitem=${cartitem})");
     setState(() {
       isLoading = true;
     });

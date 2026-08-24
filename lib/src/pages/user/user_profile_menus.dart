@@ -20,21 +20,27 @@ class _UserProfileMenuState extends State<UserProfileMenu> {
   ];
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
     Widget _Bgap() {
+	print("[DEBUG] >>> Entering _Bgap()");
       return Container(height: 120.0, color: Colors.white);
     }
 
     Widget _Sgap() {
+	print("[DEBUG] >>> Entering _Sgap()");
       return Container(height: 20.0, color: Theme.of(context).backgroundColor);
     }
 
     Widget _Menus(){
+	print("[DEBUG] >>> Entering _Menus()");
+	print("[DEBUG] <<< Exiting _Menus()");
       return Column (
         children: <Widget>[
           GestureDetector(
@@ -214,6 +220,7 @@ class _UserProfileMenuState extends State<UserProfileMenu> {
 
 
   void openConfirmationDialog(BuildContext context) {
+	print("[DEBUG] >>> Entering openConfirmationDialog(context=${context})");
     showDialog(
         context: context,
         builder: (context) {
@@ -287,15 +294,19 @@ class _UserProfileMenuState extends State<UserProfileMenu> {
               ),
             );
           });
+		print("[DEBUG] >>> Entering StatefulBuilder()");
         });
   }
 
   logOutFuntion(BuildContext context) async{
+	print("[DEBUG] >>> Entering logOutFuntion(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     customerInfo.clear();
+	print("[DEBUG] logOutFuntion(context=${context}): customerInfo → ${customerInfo}");
 
     Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (context) =>
+	print("[DEBUG] <<< Exiting logOutFuntion(context=${context})");
             SplashPage()), (Route<dynamic> route) => false);
 
   }

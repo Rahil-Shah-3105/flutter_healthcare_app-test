@@ -25,27 +25,36 @@ class _SubServicePageState extends State<SubServicePage> {
   ServiceViewModel serviceViewModel;
 
   List<String> getListElements() {
+	print("[DEBUG] >>> Entering getListElements()");
     var item = List<String>.generate(100, (index) => "Service ${index}");
+	print("[DEBUG] getListElements(): item → ${item}");
+	print("[DEBUG] <<< Exiting getListElements()");
     return item;
   }
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     serviceViewModel = Provider.of<ServiceViewModel>(context);
     if (isFirst) {
+	print("[DEBUG] build(context=${context}): serviceViewModel → ${serviceViewModel}");
       getSubServices(context);
 
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
     }
 
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
@@ -72,6 +81,7 @@ class _SubServicePageState extends State<SubServicePage> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -111,9 +121,12 @@ class _SubServicePageState extends State<SubServicePage> {
       ),
     )
         : Text('');
+		print("[DEBUG] >>> Entering getMenus()");
+		print("[DEBUG] <<< Exiting getMenus()");
   }
 
   Widget getMenus() {
+	print("[DEBUG] >>> Entering getMenus()");
     var listmenu = getListElements();
     var listview = ListView.separated(
         separatorBuilder: (BuildContext context, int index) => Divider(
@@ -122,6 +135,7 @@ class _SubServicePageState extends State<SubServicePage> {
             ),
         itemCount: serviceList != null ?serviceList.length :0,
         itemBuilder: (context, index) {
+		print("[DEBUG] getMenus(): listmenu → ${listmenu}");
           return GestureDetector(
             onTap: (){
               Navigator.push(context,
@@ -139,18 +153,23 @@ class _SubServicePageState extends State<SubServicePage> {
           );
           Divider();
         });
+	print("[DEBUG] <<< Exiting getMenus()");
     return listview;
   }
 
   void getSubServices(BuildContext context) async {
+	print("[DEBUG] >>> Entering getSubServices(context=${context})");
     List<SubService> services = await serviceViewModel.getSubService(widget.serviceId);
+	print("[DEBUG] getSubServices(context=${context}): services → ${services}");
 
+	print("[DEBUG] <<< Exiting getSubServices(context=${context})");
     if (services != null) {
       setState(() {
         services.forEach((item) {
           serviceList.add(item);
         });
         isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
     }
   }

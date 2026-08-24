@@ -15,6 +15,8 @@ class PatientDetailsPage extends StatefulWidget {
 class _PatientDetailsPageState extends State<PatientDetailsPage> {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       backgroundColor: Theme.of(context).backgroundColor,
       appBar: AppBar(
@@ -75,6 +77,8 @@ class _PatientDetailsPageState extends State<PatientDetailsPage> {
   }
 
   Widget header(BuildContext context) {
+	print("[DEBUG] >>> Entering header(context=${context})");
+	print("[DEBUG] <<< Exiting header(context=${context})");
     return Padding(
       padding: const EdgeInsets.only(left:15.0,right: 15,top: 10,bottom: 10),
       child: Row(
@@ -104,6 +108,8 @@ class _PatientDetailsPageState extends State<PatientDetailsPage> {
   }
 
   Widget patientInfo(BuildContext context) {
+	print("[DEBUG] >>> Entering patientInfo(context=${context})");
+	print("[DEBUG] <<< Exiting patientInfo(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.lightblack.withOpacity(0.1),
@@ -252,7 +258,9 @@ class _PatientDetailsPageState extends State<PatientDetailsPage> {
   }
 
   Widget reasonToVisit(BuildContext context) {
+print("[DEBUG] >>> Entering reasonToVisit(context=${context})");
 
+	print("[DEBUG] <<< Exiting reasonToVisit(context=${context})");
     return Padding(
       padding: const EdgeInsets.only(left:15.0,right: 15,top: 10),
       child: Column(
@@ -288,6 +296,8 @@ class _PatientDetailsPageState extends State<PatientDetailsPage> {
   }
 
   Widget button(BuildContext context) {
+	print("[DEBUG] >>> Entering button(context=${context})");
+	print("[DEBUG] <<< Exiting button(context=${context})");
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: Column(
