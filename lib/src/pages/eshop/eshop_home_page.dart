@@ -34,24 +34,31 @@ class _EshopHomePageState extends State<EshopHomePage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
     getCustomerInfo(context);
     medicineListdata = new List();
     medicineTypeList = new List();
 
+print("[DEBUG] initState(): medicineListdata → ${medicineListdata}");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     eShopViewModel = Provider.of<EShopViewModel>(context);
     if(isFirst){
+	print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
       getAllMedicine(context,'','','','');
       getAllMedicineType(context);
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
     }
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       key: homePageScaffoldKey,
       appBar: AppBar(
@@ -143,6 +150,7 @@ class _EshopHomePageState extends State<EshopHomePage> {
   }
 
   Widget headerpart(BuildContext context) {
+	print("[DEBUG] >>> Entering headerpart(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.themered,
@@ -213,9 +221,12 @@ class _EshopHomePageState extends State<EshopHomePage> {
         ],
       ),
     );
+	print("[DEBUG] <<< Exiting headerpart(context=${context})");
   }
 
   Widget medicineTitle(BuildContext context) {
+	print("[DEBUG] >>> Entering medicineTitle(context=${context})");
+	print("[DEBUG] <<< Exiting medicineTitle(context=${context})");
     return Padding(
       padding:
           const EdgeInsets.only(left: 15.0, right: 15, top: 15, bottom: 10),
@@ -233,15 +244,18 @@ class _EshopHomePageState extends State<EshopHomePage> {
   }
 
   void showSnakbar(BuildContext context, String message) {
+	print("[DEBUG] >>> Entering showSnakbar(context=${context},message=${message})");
     homePageScaffoldKey.currentState.showSnackBar(new SnackBar(
         backgroundColor: ColorResources.themered,
         content: new Text(
           message,
           style: TextStyle(color: ColorResources.white),
         )));
+		print("[DEBUG] <<< Exiting showSnakbar(context=${context},message=${message})");
   }
 
   Widget _medicineList(BuildContext context) {
+	print("[DEBUG] >>> Entering _medicineList(context=${context})");
     return GridView.builder(
         shrinkWrap: true,
         itemCount: medicineListdata != null ? medicineListdata.length:0,
@@ -345,9 +359,11 @@ class _EshopHomePageState extends State<EshopHomePage> {
             ),
           );
         });
+		print("[DEBUG] <<< Exiting _medicineList(context=${context})");
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -390,6 +406,7 @@ class _EshopHomePageState extends State<EshopHomePage> {
   }
 
   Widget notFoundWidget(BuildContext context) {
+	print("[DEBUG] >>> Entering notFoundWidget(context=${context})");
     return notFound
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -431,10 +448,12 @@ class _EshopHomePageState extends State<EshopHomePage> {
         setState(() {
           isLoading = false;
           notFound =false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
         });
         medicines.forEach((medicine) {
           setState(() {
             medicineListdata.add(medicine);
+			print("[DEBUG] >>> Entering setState()");
           });
         });
       }else{
@@ -449,9 +468,12 @@ class _EshopHomePageState extends State<EshopHomePage> {
   }
 
   void getAllMedicineType(BuildContext context) async{
+	print("[DEBUG] >>> Entering getAllMedicineType(context=${context})");
     List<MedicineType> medicineTypes = await eShopViewModel.getAllMedicineType();
 
+	print("[DEBUG] getAllMedicineType(context=${context}): medicineTypes → ${medicineTypes}");
     if(medicineTypes != null){
+	print("[DEBUG] <<< Exiting getAllMedicineType(context=${context})");
       medicineTypeList.clear();
       setState(() {
         isLoading = false;
@@ -465,11 +487,14 @@ class _EshopHomePageState extends State<EshopHomePage> {
     }
   }
   void getCartProduct(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCartProduct(context=${context})");
     List<Cart> carts = await eShopViewModel.getCart(userId);
 
+	print("[DEBUG] getCartProduct(context=${context}): carts → ${carts}");
     if(carts != null){
 
       cartList.clear();
+	print("[DEBUG] <<< Exiting getCartProduct(context=${context})");
       carts.forEach((cart) {
         setState(() {
           cartList.add(cart);
@@ -479,10 +504,14 @@ class _EshopHomePageState extends State<EshopHomePage> {
 
   }
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     userId = customerInfo.getString('id');
     if(userId != null){
+	print("[DEBUG] getCustomerInfo(context=${context}): userId → ${userId}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
       getCartProduct(context);
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
     }
 
   }

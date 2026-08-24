@@ -15,6 +15,8 @@ class DrawerWidget extends StatefulWidget {
 class _DrawerWidgetState extends State<DrawerWidget> {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Container(
       width: 250,
       child: Drawer(

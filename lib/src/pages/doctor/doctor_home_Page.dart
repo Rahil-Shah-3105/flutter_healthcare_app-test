@@ -32,16 +32,21 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
     getCustomerInfo(context);
 
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     patientAppointmentViewModel = Provider.of<PatientAppointmentViewModel>(context);
 
+	print("[DEBUG] build(context=${context}): patientAppointmentViewModel → ${patientAppointmentViewModel}");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       backgroundColor: Theme.of(context).backgroundColor,
       appBar: AppBar(
@@ -101,6 +106,8 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   Widget headerText(BuildContext context) {
+	print("[DEBUG] >>> Entering headerText(context=${context})");
+	print("[DEBUG] <<< Exiting headerText(context=${context})");
     return Padding(
       padding: const EdgeInsets.only(left: 18.0),
       child: Column(
@@ -123,6 +130,8 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   Widget categoryAndFilter(BuildContext context) {
+	print("[DEBUG] >>> Entering categoryAndFilter(context=${context})");
+	print("[DEBUG] <<< Exiting categoryAndFilter(context=${context})");
     return Padding(
       padding: const EdgeInsets.only(top: 10.0, bottom: 10),
       child: Container(
@@ -140,6 +149,7 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
                   // do what you need to do when "Click here" gets clicked
                   setState(() {
                     selected = 'Upcoming';
+					print("[DEBUG] setState(selected=${selected}): selected → ${selected}");
                   });
                 },
                 child: Text("Upcoming",
@@ -156,6 +166,7 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
                   // do what you need to do when "Click here" gets clicked
                   setState(() {
                     selected = 'Re-schedule';
+					print("[DEBUG] >>> Entering setState(selected=${selected})");
                   });
                 },
                 child: Text('Re-schedule',
@@ -205,6 +216,8 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   Widget searchField(BuildContext context) {
+	print("[DEBUG] >>> Entering searchField(context=${context})");
+	print("[DEBUG] <<< Exiting searchField(context=${context})");
     return Padding(
       padding: const EdgeInsets.only(top: 10.0, bottom: 10),
       child: Container(
@@ -258,6 +271,8 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   Widget appointMentStaus(BuildContext context) {
+	print("[DEBUG] >>> Entering appointMentStaus(context=${context})");
+	print("[DEBUG] <<< Exiting appointMentStaus(context=${context})");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -278,6 +293,7 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   Widget getAppointmentList(BuildContext context) {
+	print("[DEBUG] >>> Entering getAppointmentList(context=${context})");
     return SliverList(
         delegate: SliverChildBuilderDelegate(
       (context, index) {
@@ -405,9 +421,11 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
       },
       childCount: patientAppointmentList.length,
     ));
+	print("[DEBUG] <<< Exiting getAppointmentList(context=${context})");
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -450,6 +468,7 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   Widget notFound(BuildContext context) {
+	print("[DEBUG] >>> Entering notFound(context=${context})");
     return isNotFound
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -492,30 +511,40 @@ class _DoctorHomePageState extends State<DoctorHomePage> {
   }
 
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
     id = customerInfo.getString('id');
+	print("[DEBUG] getCustomerInfo(context=${context}): id → ${id}");
     userType = customerInfo.getString('userType');
     firstName = customerInfo.getString('firstName');
     lastName = customerInfo.getString('lastName');
 
+	print("[DEBUG] getCustomerInfo(context=${context}): userType → ${userType}");
+	print("[DEBUG] getCustomerInfo(context=${context}): firstName → ${firstName}");
+	print("[DEBUG] getCustomerInfo(context=${context}): lastName → ${lastName}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
     if (id != null) {
       getAllPatientAppointment(context);
     }
   }
 
   void getAllPatientAppointment(BuildContext context) async{
+print("[DEBUG] >>> Entering getAllPatientAppointment(context=${context})");
 
       List<PatientAppointment> viewAppointment =
       await patientAppointmentViewModel.getAllPatientAppointment(id.toString());
 
       if (viewAppointment != null) {
         appointmentList.clear();
+		print("[DEBUG] <<< Exiting getAllPatientAppointment(context=${context})");
         if (viewAppointment.length > 0) {
           setState(() {
             viewAppointment.forEach((element) {
               patientAppointmentList.add(element);
             });
             isLoading = false;
+			print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
           });
         } else {
           setState(() {

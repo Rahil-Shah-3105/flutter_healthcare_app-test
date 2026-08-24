@@ -26,7 +26,9 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   final firstNameValueHolder = TextEditingController();
@@ -50,6 +52,7 @@ class _RegisterPageState extends State<RegisterPage> {
   var isLoading = false;
 
   getTextInputData() {
+	print("[DEBUG] >>> Entering getTextInputData()");
     setState(() {
       firstName = firstNameValueHolder.text;
       lastName = lastNameValueHolder.text;
@@ -63,10 +66,12 @@ class _RegisterPageState extends State<RegisterPage> {
       checkValue(context);
 
 
+	print("[DEBUG] >>> Entering setState(firstName=${firstName})");
     });
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
             width: MediaQuery.of(context).size.width,
@@ -110,17 +115,21 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     authViewModel = Provider.of<AuthViewModel>(context);
     // TODO: implement build
     Widget _Bgap() {
+	print("[DEBUG] >>> Entering _Bgap()");
       return Container(height: 120.0, color: Colors.white);
     }
 
     Widget _Sgap() {
+	print("[DEBUG] >>> Entering _Sgap()");
       return Container(height: 50.0, color: Colors.white);
     }
 
     Widget _head() {
+	print("[DEBUG] >>> Entering _head()");
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -131,6 +140,8 @@ class _RegisterPageState extends State<RegisterPage> {
     }
 
     Widget _helpText() {
+	print("[DEBUG] >>> Entering _helpText()");
+	print("[DEBUG] <<< Exiting _helpText()");
       return Wrap(
           direction: Axis.horizontal,
           alignment: WrapAlignment.center,
@@ -144,6 +155,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   print("Login clicked");
                   Navigator.pushReplacement(
                       context, MaterialPageRoute(builder: (_) => LoginPage()));
+					print("[DEBUG] >>> Entering setState()");
                 });
               },
               child: Text("Login",
@@ -158,6 +170,8 @@ class _RegisterPageState extends State<RegisterPage> {
     }
 
     Widget _LoginInputs() {
+	print("[DEBUG] >>> Entering _LoginInputs()");
+	print("[DEBUG] <<< Exiting _LoginInputs()");
       return Container(
         alignment: Alignment.center,
         child: Column(
@@ -378,6 +392,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       .then((Position position) async {
                     setState(() {
                       _currentPosition = position;
+					print("[DEBUG] >>> Entering setState(_currentPosition=${_currentPosition})");
                     });
 
                     final coordinates = new Coordinates(
@@ -495,6 +510,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         onTap: () {
                           setState(() {
                             gender = 'Female';
+							print("[DEBUG] >>> Entering setState(gender=${gender})");
                           });
                         },
                         child: Container(
@@ -556,7 +572,10 @@ class _RegisterPageState extends State<RegisterPage> {
 
     //gettin current location
     _getCurrentLocation() {
+	print("[DEBUG] >>> Entering _getCurrentLocation()");
       final Geolocator geolocator = Geolocator()..forceAndroidLocationManager;
+	print("[DEBUG] <<< Exiting _getCurrentLocation()");
+	print("[DEBUG] _getCurrentLocation(): geolocator → ${geolocator}");
 
       geolocator
           .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
@@ -605,6 +624,7 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void checkValue(BuildContext context) {
+	print("[DEBUG] >>> Entering checkValue(context=${context})");
     if (firstName.toString().isEmpty) {
       showSnakbar(context, 'Enter first name');
     } else if (email.toString().isEmpty) {

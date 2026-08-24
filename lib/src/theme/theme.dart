@@ -37,10 +37,12 @@ class AppTheme {
   );
 
   static double fullWidth(BuildContext context) {
+	print("[DEBUG] >>> Entering fullWidth(context=${context})");
     return MediaQuery.of(context).size.width;
   }
 
   static double fullHeight(BuildContext context) {
+	print("[DEBUG] >>> Entering fullHeight(context=${context})");
     return MediaQuery.of(context).size.height;
   }
 }

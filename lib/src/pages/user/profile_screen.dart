@@ -18,13 +18,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getUserInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorResources.themered,
@@ -69,6 +73,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget profileImage(BuildContext context) {
+	print("[DEBUG] >>> Entering profileImage(context=${context})");
+	print("[DEBUG] <<< Exiting profileImage(context=${context})");
     return Container(
       height: 100,
       decoration: BoxDecoration(
@@ -83,6 +89,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget body(BuildContext context) {
+	print("[DEBUG] >>> Entering body(context=${context})");
+	print("[DEBUG] <<< Exiting body(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height,
@@ -214,6 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void getUserInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getUserInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     setState(() {
       id = customerInfo.getString('id');
@@ -223,6 +232,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       phone = customerInfo.getString('userPhone');
       gender = customerInfo.getString('gender');
       address = customerInfo.getString('address');
+	print("[DEBUG] >>> Entering setState(id=${id})");
     });
   }
 }

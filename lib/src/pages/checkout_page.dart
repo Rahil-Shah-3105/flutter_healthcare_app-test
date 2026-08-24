@@ -25,7 +25,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     eShopViewModel = Provider.of<EShopViewModel>(context);
+	print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
@@ -130,6 +133,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Widget payment(BuildContext context) {
+	print("[DEBUG] >>> Entering payment(context=${context})");
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -190,6 +194,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   onChanged: (bool newValue) {
                     setState(() {
                       cashpayment = newValue;
+					print("[DEBUG] >>> Entering setState(cashpayment=${cashpayment})");
                     });
                   }),
               Text(
@@ -207,6 +212,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Widget priceList(BuildContext context) {
+	print("[DEBUG] >>> Entering priceList(context=${context})");
+	print("[DEBUG] <<< Exiting priceList(context=${context})");
     return Padding(
       padding: const EdgeInsets.all(15.0),
       child: Column(
@@ -285,6 +292,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Widget comment(BuildContext context) {
+	print("[DEBUG] >>> Entering comment(context=${context})");
+	print("[DEBUG] <<< Exiting comment(context=${context})");
     return Padding(
       padding: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
       child: Container(
@@ -310,6 +319,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -351,17 +361,21 @@ class _CheckoutPageState extends State<CheckoutPage> {
         : Text('');
   }
   void showSnakbar(BuildContext context, String message) {
+	print("[DEBUG] >>> Entering showSnakbar(context=${context},message=${message})");
     scaffoldKey.currentState.showSnackBar(new SnackBar(
         backgroundColor: ColorResources.themered,
         content: new Text(
           message,
           style: TextStyle(color: ColorResources.white),
         )));
+		print("[DEBUG] <<< Exiting showSnakbar(context=${context},message=${message})");
   }
 
   void placeOrder()async {
+	print("[DEBUG] >>> Entering placeOrder()");
     setState(() {
       isLoading = true;
+	print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
     });
 
     RegistrationResponse response = await eShopViewModel.saveOrder(widget.placeOrder);

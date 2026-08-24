@@ -59,22 +59,28 @@ class _LabTestPageState extends State<LabTestPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
     setModValue(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     labTestViewModel = Provider.of<LabTestViewModel>(context);
     if (isFirst) {
+	print("[DEBUG] build(context=${context}): labTestViewModel → ${labTestViewModel}");
       getAllLabtest(context);
 
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
     }
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(
@@ -104,6 +110,7 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   Widget headerpart(BuildContext context) {
+	print("[DEBUG] >>> Entering headerpart(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.themered,
@@ -181,7 +188,9 @@ class _LabTestPageState extends State<LabTestPage> {
                       setState(
                         () {
                           selectTestCategory = val;
+						print("[DEBUG] headerpart(context=${context}): selectTestCategory → ${selectTestCategory}");
                           labtestId = labTestCategoryMap['$val'];
+						print("[DEBUG] headerpart(context=${context}): labtestId → ${labtestId}");
                           getLabTestById(context, labtestId);
                         },
                       );
@@ -245,8 +254,10 @@ class _LabTestPageState extends State<LabTestPage> {
                           setState(
                             () {
                               selectTest = val.testname;
+							print("[DEBUG] headerpart(context=${context}): selectTest → ${selectTest}");
                               labtestId = val.id;
                               amount = val.testamount;
+							print("[WARN] headerpart(context=${context}): amount → ${amount}");
                             },
                           );
                         },
@@ -382,9 +393,11 @@ class _LabTestPageState extends State<LabTestPage> {
         ],
       ),
     );
+	print("[DEBUG] <<< Exiting headerpart(context=${context})");
   }
 
   Widget payment(BuildContext context) {
+	print("[DEBUG] >>> Entering payment(context=${context})");
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -445,6 +458,7 @@ class _LabTestPageState extends State<LabTestPage> {
                   onChanged: (bool newValue) {
                     setState(() {
                       cashpayment = newValue;
+					print("[DEBUG] >>> Entering setState(cashpayment=${cashpayment})");
                     });
                   }),
               Text(
@@ -462,6 +476,8 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   bookAppointmentButton(BuildContext context) {
+	print("[DEBUG] >>> Entering bookAppointmentButton(context=${context})");
+	print("[DEBUG] <<< Exiting bookAppointmentButton(context=${context})");
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10.0, 10, 20),
       child: ClipRRect(
@@ -485,19 +501,23 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   void openTimePicker(BuildContext context) {
+	print("[DEBUG] >>> Entering openTimePicker(context=${context})");
     DatePicker.showTime12hPicker(context, showTitleActions: true,
         onChanged: (date) {
       setState(() {
         time = DateFormat('hh:mm aa').format(date);
+		print("[DEBUG] >>> Entering setState(time=${time})");
       });
     }, onConfirm: (date) {
       setState(() {
         time = DateFormat('hh:mm aa').format(date);
+		print("[DEBUG] setState(time=${time}): time → ${time}");
       });
     }, currentTime: DateTime.now(), locale: LocaleType.en);
   }
 
   void openDayPicker(BuildContext context) {
+	print("[DEBUG] >>> Entering openDayPicker(context=${context})");
     DatePicker.showDatePicker(context,
         showTitleActions: true,
         theme: DatePickerTheme(
@@ -506,6 +526,7 @@ class _LabTestPageState extends State<LabTestPage> {
         minTime: DateTime.now(),
         maxTime: DateTime(2050, 12, 30),
         onChanged: (date) {}, onConfirm: (date) {
+		print("[DEBUG] <<< Exiting openDayPicker(context=${context})");
       String formattedDate = DateFormat('dd/MM/yyyy').format(date);
       setState(() {
         day = formattedDate;
@@ -517,21 +538,26 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   void getAllLabtest(BuildContext context) async {
+	print("[DEBUG] >>> Entering getAllLabtest(context=${context})");
     List<LabTestCategory> labtests = await labTestViewModel.getAllLabtest();
 
+	print("[DEBUG] getAllLabtest(context=${context}): labtests → ${labtests}");
     if (labtests != null) {
       print(labtests.length);
 
+	print("[DEBUG] <<< Exiting getAllLabtest(context=${context})");
       labtests.forEach((lab) {
         setState(() {
           labTestCategoryList.add(lab);
           labTestCategoryMap['${lab.cattestname}'] = lab.id;
+		print("[DEBUG] >>> Entering setState()");
         });
       });
       setState(() {
         selectTestCategory = labTestCategoryList[0].cattestname;
         labtestId = labTestCategoryList[0].id;
         getLabTestById(context, labtestId);
+		print("[DEBUG] >>> Entering setState(selectTestCategory=${selectTestCategory})");
       });
 
       if (widget.testCatId != null) {
@@ -547,11 +573,13 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   void getLabTestById(BuildContext context, String id) async {
+	print("[DEBUG] >>> Entering getLabTestById(context=${context},id=${id})");
     List<LabTestByCategory> labtestByCat =
         await labTestViewModel.getLabTestByCategory(id);
 
     if (labtestByCat != null) {
       labTestByCategoryList.clear();
+	print("[DEBUG] <<< Exiting getLabTestById(context=${context},id=${id})");
       labtestByCat.forEach((lab) {
         setState(() {
           labTestByCategoryList.add(lab);
@@ -561,6 +589,7 @@ class _LabTestPageState extends State<LabTestPage> {
         selectTest = labTestByCategoryList[0].testname;
         testId = labTestByCategoryList[0].id;
         amount = labTestByCategoryList[0].testamount;
+		print("[DEBUG] >>> Entering setState(selectTest=${selectTest})");
       });
       if (widget.testId != null) {
         labTestByCategoryList.forEach((element) {
@@ -576,6 +605,7 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
             width: MediaQuery.of(context).size.width,
@@ -618,21 +648,25 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   void showSnakbar(BuildContext context, String message) {
+	print("[DEBUG] >>> Entering showSnakbar(context=${context},message=${message})");
     scaffoldKey.currentState.showSnackBar(new SnackBar(
         backgroundColor: ColorResources.themered,
         content: new Text(
           message,
           style: TextStyle(color: ColorResources.white),
         )));
+		print("[DEBUG] <<< Exiting showSnakbar(context=${context},message=${message})");
   }
 
   void checkField(BuildContext context) {
+	print("[DEBUG] >>> Entering checkField(context=${context})");
     if (day == 'dd/mm/yyyy') {
       showSnakbar(context, 'Please select date');
     } else if (time == '00.00') {
       showSnakbar(context, 'please select time');
     } else if (!cashpayment) {
       showSnakbar(context, 'Select payment method');
+	print("[DEBUG] <<< Exiting checkField(context=${context})");
     } else {
       setState(() {
         isLoading = true;
@@ -643,19 +677,23 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     setState(() {
       id = customerInfo.getString('id');
+	print("[DEBUG] >>> Entering setState(id=${id})");
     });
   }
 
   void saveDataIntoDb(BuildContext context) async {
+print("[DEBUG] >>> Entering saveDataIntoDb(context=${context})");
 
     RegistrationResponse response;
 
     if(widget.testId != null){
       response = await labTestViewModel.updateLabtest(widget.labTestId,
           testId, labtestId, id, amount, day, time, 'Cash');
+		print("[DEBUG] saveDataIntoDb(context=${context}): response → ${response}");
     }else {
       response = await labTestViewModel.saveLabTest(
           testId,
@@ -667,14 +705,17 @@ class _LabTestPageState extends State<LabTestPage> {
           'Cash');
     }
 
+	print("[DEBUG] <<< Exiting saveDataIntoDb(context=${context})");
     if (response != null) {
       setState(() {
         isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
       if (response.success) {
         setState(() {
           day = 'dd/mm/yyyy';
           time = '00.00';
+		print("[DEBUG] >>> Entering setState(day=${day})");
         });
         showSnakbar(context, response.message);
       //  Navigator.of(context).push(MaterialPageRoute(builder: (context) => DashboardScreen()));
@@ -686,6 +727,7 @@ class _LabTestPageState extends State<LabTestPage> {
   }
 
   void setModValue(BuildContext context) {
+	print("[DEBUG] >>> Entering setModValue(context=${context})");
     if (widget.testId != null) {
       setState(() {
         testId = widget.testId;
@@ -694,6 +736,7 @@ class _LabTestPageState extends State<LabTestPage> {
         day = widget.sampleCollectDate;
         time = widget.sampleCollectTime;
         amount = widget.testAmount;
+		print("[DEBUG] >>> Entering setState(testId=${testId})");
       });
     }
   }

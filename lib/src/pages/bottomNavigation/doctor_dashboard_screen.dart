@@ -24,12 +24,15 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
 
   @override
   void initState() {
+print("[DEBUG] >>> Entering initState()");
 
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     return Scaffold(
       body: _children[currentPage],
       bottomNavigationBar: BottomNavigationBar(
@@ -64,6 +67,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
         onTap: (position) {
           setState(() {
             currentPage = position;
+			print("[DEBUG] >>> Entering setState(currentPage=${currentPage})");
           });
         },
       ),

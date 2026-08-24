@@ -51,24 +51,30 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     getCustomerInfo(context);
     saveBasicData(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     appointmentViewModel = Provider.of<AppointmentViewModel>(context);
     if (isFirst) {
+	print("[DEBUG] build(context=${context}): appointmentViewModel → ${appointmentViewModel}");
       creatDateList();
       if(widget.appointmentId != null){
         timeList(context, DateFormat('EEEE').format(DateFormat("dd/MM/yyyy").parse(widget.appointmentDate)));
       }
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
     }
 
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(
@@ -99,6 +105,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   Widget headerpart(BuildContext context) {
+	print("[DEBUG] >>> Entering headerpart(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.themered,
@@ -301,7 +308,9 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                               setState(
                                 () {
                                   time = val;
+								print("[DEBUG] headerpart(context=${context}): time → ${time}");
                                   timeId = availableTimesMap[time];
+								print("[DEBUG] headerpart(context=${context}): timeId → ${timeId}");
 
                                 },
                               );
@@ -318,9 +327,12 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
         ],
       ),
     );
+	print("[DEBUG] <<< Exiting headerpart(context=${context})");
   }
 
   Widget tellProblem(BuildContext context) {
+	print("[DEBUG] >>> Entering tellProblem(context=${context})");
+	print("[DEBUG] <<< Exiting tellProblem(context=${context})");
     return Container(
       child: Column(
         children: [
@@ -361,6 +373,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   Widget payment(BuildContext context) {
+	print("[DEBUG] >>> Entering payment(context=${context})");
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -421,6 +434,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                   onChanged: (bool newValue) {
                     setState(() {
                       cashpayment = newValue;
+					print("[DEBUG] >>> Entering setState(cashpayment=${cashpayment})");
                     });
                   }),
               Text(
@@ -438,6 +452,8 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   bookAppointmentButton(BuildContext context) {
+	print("[DEBUG] >>> Entering bookAppointmentButton(context=${context})");
+	print("[DEBUG] <<< Exiting bookAppointmentButton(context=${context})");
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10.0, 10, 20),
       child: ClipRRect(
@@ -463,6 +479,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   void openDayPicker(BuildContext context) {
+	print("[DEBUG] >>> Entering openDayPicker(context=${context})");
     var isFound = false;
     DatePicker.showDatePicker(context,
         showTitleActions: true,
@@ -472,6 +489,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
         minTime: DateTime.now(),
         maxTime: DateTime(2050, 12, 30),
         onChanged: (date) {}, onConfirm: (date) {
+		print("[DEBUG] <<< Exiting openDayPicker(context=${context})");
           String formattedDate = DateFormat('dd/MM/yyyy').format(date);
           setState(() {
             availableDays.forEach((element) { 
@@ -490,14 +508,17 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
               showDate = 'Select appointment date';
             }
             
+			print("[DEBUG] >>> Entering setState()");
           });
         }, currentTime: DateTime.now(), locale: LocaleType.en);
   }
 
 
   void timeList(BuildContext context, String val) {
+	print("[DEBUG] >>> Entering timeList(context=${context},val=${val})");
     widget.availableList.forEach((element) {
       if (val == element.days) {
+		print("[DEBUG] <<< Exiting timeList(context=${context},val=${val})");
         availableTimes.clear();
         setState(() {
           time = element.timeList[0].times;
@@ -506,6 +527,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
             availableTimesMap['${time.times}'] = time.id;
             availableTimes.add(time.times);
           });
+		print("[DEBUG] >>> Entering setState(time=${time})");
         });
 
        widget.availableList.forEach((element) {
@@ -522,27 +544,33 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   void creatDateList() {
+	print("[DEBUG] >>> Entering creatDateList()");
     widget.availableList.forEach((element) {
       availableDays.add(element.days);
     });
+	print("[DEBUG] <<< Exiting creatDateList()");
   }
 
   void showSnakbar(BuildContext context, String message) {
+	print("[DEBUG] >>> Entering showSnakbar(context=${context},message=${message})");
     scaffoldKey.currentState.showSnackBar(new SnackBar(
         backgroundColor: ColorResources.themered,
         content: new Text(
           message,
           style: TextStyle(color: ColorResources.white),
         )));
+		print("[DEBUG] <<< Exiting showSnakbar(context=${context},message=${message})");
   }
 
   void checkValue(BuildContext context) {
+	print("[DEBUG] >>> Entering checkValue(context=${context})");
     if(showDate == 'Select appointment date'){
       showSnakbar(context, 'Select appointment date');
     }else if(_problemController.text.isEmpty){
       showSnakbar(context, 'Tell your problem');
     }else if(!cashpayment){
       showSnakbar(context, 'Select payment method');
+	print("[DEBUG] <<< Exiting checkValue(context=${context})");
     }else{
       setState(() {
         isLoading = true;
@@ -555,19 +583,23 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   void sendAppointmentRequest(BuildContext context, Appointment appointment) async{
+print("[DEBUG] >>> Entering sendAppointmentRequest(context=${context},appointment=${appointment})");
 
     RegistrationResponse response;
 
     if(widget.appointmentId != null){
       response = await appointmentViewModel.updateAppointment(appointment,widget.appointmentId);
     }else{
+	print("[DEBUG] sendAppointmentRequest(context=${context},appointment=${appointment}): response → ${response}");
        response = await appointmentViewModel.saveAppointment(appointment);
     }
 
 
+	print("[DEBUG] <<< Exiting sendAppointmentRequest(context=${context},appointment=${appointment})");
     if(response != null){
       setState(() {
         isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
       if(!response.success){
         showSnakbar(context, response.message);
@@ -579,14 +611,17 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   void getCustomerInfo(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     setState(() {
       id = customerInfo.getString('id');
+	print("[DEBUG] >>> Entering setState(id=${id})");
     });
 
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -629,6 +664,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   void saveBasicData(BuildContext context) {
+	print("[DEBUG] >>> Entering saveBasicData(context=${context})");
     if(widget.appointmentId != null){
       setState(() {
         timeId = widget.timeId;
@@ -636,6 +672,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
         _problemController.text = widget.reason;
         cashpayment = true;
         selectDay = DateFormat('EEEE').format(DateFormat("dd/MM/yyyy").parse(widget.appointmentDate));
+		print("[DEBUG] >>> Entering setState(timeId=${timeId})");
       });
     }
   }

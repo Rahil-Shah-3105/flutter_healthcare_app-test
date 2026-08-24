@@ -52,21 +52,28 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
     doctorDataList = new List();
     getCustomerInfo(context);
+	print("[DEBUG] initState(): doctorDataList → ${doctorDataList}");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     doctorViewModel = Provider.of<DoctorViewModel>(context);
+	print("[DEBUG] build(context=${context}): doctorViewModel → ${doctorViewModel}");
     if (isFirst) {
       getDoctor(context,'','','','','','');
       setState(() {
         isFirst = false;
       });
+	print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
     }
 
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       // appBar: _appBar(),
       backgroundColor: Theme.of(context).backgroundColor,
@@ -104,6 +111,8 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _appBar() {
+	print("[DEBUG] >>> Entering _appBar()");
+	print("[DEBUG] <<< Exiting _appBar()");
     return AppBar(
       elevation: 0,
       backgroundColor: Theme.of(context).backgroundColor,
@@ -145,6 +154,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _header() {
+	print("[DEBUG] >>> Entering _header()");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -158,6 +168,8 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _navLinks() {
+	print("[DEBUG] >>> Entering _navLinks()");
+	print("[DEBUG] <<< Exiting _navLinks()");
     return Wrap(
       direction: Axis.horizontal,
       alignment: WrapAlignment.center,
@@ -183,6 +195,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
             setState(() {
               selected = 'LAB TEST';
             });
+			print("[DEBUG] >>> Entering setState(selected=${selected})");
           },
           child: Text("LAB TEST",
               style: TextStyle(
@@ -226,6 +239,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _searchField() {
+	print("[DEBUG] >>> Entering _searchField()");
     return Container(
       height: 55,
       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -271,6 +285,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
                           isSelectFilter = true;
                         }
                       });
+					print("[DEBUG] >>> Entering setState()");
                     },
                     child: Icon(Icons.filter_list, color: ColorResources.themered)),
               ),
@@ -288,6 +303,8 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _category() {
+	print("[DEBUG] >>> Entering _category()");
+	print("[DEBUG] <<< Exiting _category()");
     return Column(
       children: <Widget>[
         Padding(
@@ -389,6 +406,8 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _doctorsList() {
+	print("[DEBUG] >>> Entering _doctorsList()");
+	print("[DEBUG] <<< Exiting _doctorsList()");
     return SliverList(
       delegate: SliverChildListDelegate(
         [
@@ -412,6 +431,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget getdoctorWidgetList() {
+	print("[DEBUG] >>> Entering getdoctorWidgetList()");
     return doctorDataList != null
         ? SizedBox(
             height: MediaQuery.of(context).size.height - 200,
@@ -422,9 +442,12 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
                 }),
           )
         : SizedBox(height: 100, width: 100, child: CircularProgressIndicator());
+		print("[DEBUG] <<< Exiting getdoctorWidgetList()");
   }
 
   Widget _doctorTile(Doctor model) {
+	print("[DEBUG] >>> Entering _doctorTile(model=${model})");
+	print("[DEBUG] <<< Exiting _doctorTile(model=${model})");
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
@@ -494,6 +517,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Widget _basedOnField() {
+	print("[DEBUG] >>> Entering _basedOnField()");
     return isSelectFilter
         ? Wrap(
             direction: Axis.horizontal,
@@ -555,6 +579,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
                   setState(() {
                     selectedField = 'Experience';
                   });
+				print("[DEBUG] >>> Entering setState(selectedField=${selectedField})");
                   openExperienceDialog(context);
 
                 },
@@ -572,6 +597,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   Color randomColor() {
+	print("[DEBUG] >>> Entering randomColor()");
     var random = Random();
     final colorList = [
       Theme.of(context).primaryColor,
@@ -586,11 +612,15 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
       ColorResources.purpleExtraLight,
       ColorResources.skyBlue,
     ];
+	print("[DEBUG] randomColor(): random → ${random}");
     var color = colorList[random.nextInt(colorList.length)];
+	print("[DEBUG] randomColor(): color → ${color}");
+	print("[DEBUG] <<< Exiting randomColor()");
     return color;
   }
 
   void openExperienceDialog(BuildContext context) {
+	print("[DEBUG] >>> Entering openExperienceDialog(context=${context})");
     showDialog(
         context: context,
         builder: (context) {
@@ -681,10 +711,12 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
               ),
             );
           });
+		print("[DEBUG] >>> Entering StatefulBuilder()");
         });
   }
 
   void openRatingDialog(BuildContext context) {
+	print("[DEBUG] >>> Entering openRatingDialog(context=${context})");
     showDialog(
         context: context,
         builder: (context) {
@@ -757,6 +789,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   void openGenderDialog(BuildContext context) {
+	print("[DEBUG] >>> Entering openGenderDialog(context=${context})");
     showDialog(
         context: context,
         builder: (context) {
@@ -831,6 +864,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   void openNearByDialog(BuildContext context) {
+	print("[DEBUG] >>> Entering openNearByDialog(context=${context})");
     showDialog(
         context: context,
         builder: (context) {
@@ -922,8 +956,11 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   void getDoctor(BuildContext context, String docName, String latitude,String longitude,String gernder, String rating, String exp) async {
+	print("[DEBUG] >>> Entering getDoctor(context=${context},docName=${docName},latitude=${latitude},longitude=${longitude},gernder=${gernder},rating=${rating},exp=${exp})");
+	print("[DEBUG] <<< Exiting getDoctor(context=${context},docName=${docName},latitude=${latitude},longitude=${longitude},gernder=${gernder},rating=${rating},exp=${exp})");
     List<Doctor> doctors = await doctorViewModel.getAllDoctor(docName,latitude,longitude,gernder,rating,exp);
 
+print("[DEBUG] getDoctor(context=${context},docName=${docName},latitude=${latitude},longitude=${longitude},gernder=${gernder},rating=${rating},exp=${exp}): doctors → ${doctors}");
 
 
     if (doctors != null) {
@@ -934,11 +971,13 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
       setState(() {
         doctorDataList;
         isLoading = false;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
     }
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -981,6 +1020,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   void getCustomerInfo(BuildContext context) async{
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     setState(() {
       firstName = customerInfo.getString('firstName');
@@ -989,6 +1029,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   onSearchTextChanged(String text) async {
+	print("[DEBUG] >>> Entering onSearchTextChanged(text=${text})");
     _searchResult.clear();
     if (text.isEmpty) {
       setState(() {});
@@ -1008,15 +1049,18 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
     setState(() {
       _searchResult;
     });
+	print("[DEBUG] <<< Exiting onSearchTextChanged(text=${text})");
   }
 
   void filterGenderList(String gender) {
+	print("[DEBUG] >>> Entering filterGenderList(gender=${gender})");
     _searchResult.clear();
 
     doctorDataList.forEach((doctor) {
       if (doctor.gender.toLowerCase().contains(gender.toLowerCase()))
         _searchResult.add(doctor);
     });
+	print("[DEBUG] <<< Exiting filterGenderList(gender=${gender})");
 
     setState(() {
       _searchResult;
@@ -1026,6 +1070,7 @@ class _DoctorConsultantPageState extends State<DoctorConsultantPage> {
   }
 
   void openLoading(BuildContext context) {
+	print("[DEBUG] >>> Entering openLoading(context=${context})");
     setState(() {
       isLoading = true;
     });

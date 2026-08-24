@@ -11,6 +11,7 @@ import 'package:flutter_healthcare_app/src/theme/url.dart';
 class LabTestViewModel extends ChangeNotifier {
 
   Future<List<LabTestCategory>> getAllLabtest() async {
+	print("[DEBUG] >>> Entering getAllLabtest()");
     final response =
         await http.get('${url.BASE_URL}getLabtestCat');
 
@@ -18,13 +19,18 @@ class LabTestViewModel extends ChangeNotifier {
       List<LabTestCategory> labTests;
 
       Iterable list = json.decode(response.body);
+	print("[DEBUG] getAllLabtest(): list → ${list}");
       labTests = list.map((model) => LabTestCategory.fromJson(model)).toList();
+	print("[DEBUG] getAllLabtest(): labTests → ${labTests}");
       return labTests;
     } else {
+	print("[WARN] Throwing Exception from getAllLabtest()");
+	print("[DEBUG] <<< Exiting getAllLabtest()");
       throw Exception('Exception: ${response.statusCode}');
     }
   }
   Future<List<LabTestByUser>> getAllLabTestByUser(String testFor) async {
+	print("[DEBUG] >>> Entering getAllLabTestByUser(testFor=${testFor})");
     final response =
         await http.get('${url.BASE_URL}viewLabtestbyUser?TestFor=$testFor');
 
@@ -32,14 +38,19 @@ class LabTestViewModel extends ChangeNotifier {
       List<LabTestByUser> labTests;
 
       Iterable list = json.decode(response.body);
+	print("[DEBUG] getAllLabTestByUser(testFor=${testFor}): list → ${list}");
       labTests = list.map((model) => LabTestByUser.fromJson(model)).toList();
+	print("[DEBUG] getAllLabTestByUser(testFor=${testFor}): labTests → ${labTests}");
       return labTests;
     } else {
+	print("[WARN] Throwing Exception from getAllLabTestByUser(testFor=${testFor})");
+	print("[DEBUG] <<< Exiting getAllLabTestByUser(testFor=${testFor})");
       throw Exception('Exception: ${response.statusCode}');
     }
   }
 
   Future<RegistrationResponse> cancelLabtest(String id,String userId,String status,String testId,String testCatId) async {
+	print("[DEBUG] >>> Entering cancelLabtest(id=${id},userId=${userId},status=${status},testId=${testId},testCatId=${testCatId})");
     print('<><><><$id <><><><><$userId');
     final response = await http.get(
         '${url.BASE_URL}updateLabTestStatus?Id=$id&userid=$userId&Status=$status&testId=$testId&testCatId=$testCatId');
@@ -48,6 +59,8 @@ class LabTestViewModel extends ChangeNotifier {
     if (response.statusCode == 200) {
       return RegistrationResponse.fromJson(jsonDecode(response.body));
     } else {
+	print("[WARN] Throwing Exception from cancelLabtest(id=${id},userId=${userId},status=${status},testId=${testId},testCatId=${testCatId})");
+	print("[DEBUG] <<< Exiting cancelLabtest(id=${id},userId=${userId},status=${status},testId=${testId},testCatId=${testCatId})");
       throw Exception('Exception: ${response.statusCode}');
     }
   }
@@ -55,6 +68,7 @@ class LabTestViewModel extends ChangeNotifier {
 
 
   Future<List<LabTestByCategory>> getLabTestByCategory(String testId) async {
+	print("[DEBUG] >>> Entering getLabTestByCategory(testId=${testId})");
     final response =
         await http.get('${url.BASE_URL}getLabtestbyCat?TestCategoryId=$testId');
 
@@ -62,9 +76,13 @@ class LabTestViewModel extends ChangeNotifier {
       List<LabTestByCategory> labTests;
 
       Iterable list = json.decode(response.body);
+	print("[DEBUG] getLabTestByCategory(testId=${testId}): list → ${list}");
       labTests = list.map((model) => LabTestByCategory.fromJson(model)).toList();
+	print("[DEBUG] getLabTestByCategory(testId=${testId}): labTests → ${labTests}");
       return labTests;
     } else {
+	print("[WARN] Throwing Exception from getLabTestByCategory(testId=${testId})");
+	print("[DEBUG] <<< Exiting getLabTestByCategory(testId=${testId})");
       throw Exception('Exception: ${response.statusCode}');
     }
   }

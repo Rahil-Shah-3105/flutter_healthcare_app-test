@@ -27,14 +27,18 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     eShopViewModel = Provider.of<EShopViewModel>(context);
+	print("[DEBUG] build(context=${context}): eShopViewModel → ${eShopViewModel}");
     if (isFirst) {
       getAllOrder(context);
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
     }
 
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -87,6 +91,8 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   }
 
   userDetailwidget(BuildContext context) {
+	print("[DEBUG] >>> Entering userDetailwidget(context=${context})");
+	print("[DEBUG] <<< Exiting userDetailwidget(context=${context})");
     return Row(
       children: [
         Expanded(
@@ -142,6 +148,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   }
 
   itemList(BuildContext context) {
+	print("[DEBUG] >>> Entering itemList(context=${context})");
     return ListView.builder(
         itemCount: order != null ? order.orderList.length :0,
         itemBuilder: (context, index) {
@@ -203,9 +210,12 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
             ),
           );
         });
+		print("[DEBUG] <<< Exiting itemList(context=${context})");
   }
 
   orderDetails(BuildContext context) {
+	print("[DEBUG] >>> Entering orderDetails(context=${context})");
+	print("[DEBUG] <<< Exiting orderDetails(context=${context})");
     return Align(
       alignment: Alignment.topLeft,
       child: Padding(
@@ -232,6 +242,8 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   }
 
   paymentDetails(BuildContext context) {
+	print("[DEBUG] >>> Entering paymentDetails(context=${context})");
+	print("[DEBUG] <<< Exiting paymentDetails(context=${context})");
     return Column(
       children: [
         Padding(
@@ -294,6 +306,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
       width: MediaQuery.of(context).size.width,
@@ -336,12 +349,15 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   }
 
   void getAllOrder(BuildContext context) async {
+	print("[DEBUG] >>> Entering getAllOrder(context=${context})");
     OrderDetails orderData =
         await eShopViewModel.getOrderDetails(widget.userId, widget.orderId);
+		print("[DEBUG] <<< Exiting getAllOrder(context=${context})");
     if (orderData != null) {
       setState(() {
         isLoading = false;
         order = orderData;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
 
       getSubTotal(orderData.orderList);
@@ -349,16 +365,21 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   }
 
   void getSubTotal(List<OrderList> orderList) {
+	print("[DEBUG] >>> Entering getSubTotal(orderList=${orderList})");
     var total = 0.0;
     orderList.forEach((element) {
+	print("[DEBUG] getSubTotal(orderList=${orderList}): total → ${total}");
       total += double.parse(element.productprice) * double.parse(element.productqnty);
+	print("[DEBUG] <<< Exiting getSubTotal(orderList=${orderList})");
     });
     setState(() {
       subTotal = total;
+	print("[DEBUG] >>> Entering setState(subTotal=${subTotal})");
     });
   }
 
   void openConfirmationDialog(BuildContext context,String orderId) {
+	print("[DEBUG] >>> Entering openConfirmationDialog(context=${context},orderId=${orderId})");
     showDialog(
         context: context,
         builder: (context) {
@@ -432,17 +453,21 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
               ),
             );
           });
+		print("[DEBUG] >>> Entering StatefulBuilder()");
         });
   }
 
   void cancelOrder(String orderId) async{
+	print("[DEBUG] >>> Entering cancelOrder(orderId=${orderId})");
     RegistrationResponse response = await eShopViewModel.deleteOrder(orderId, widget.userId);
 
+	print("[DEBUG] cancelOrder(orderId=${orderId}): response → ${response}");
     if(response != null){
       if(response.success){
         Navigator.pushReplacement(
             context, MaterialPageRoute(builder: (_) => PurchaseScreen()));
       }
+	print("[DEBUG] <<< Exiting cancelOrder(orderId=${orderId})");
     }
 
   }

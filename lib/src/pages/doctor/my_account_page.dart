@@ -11,6 +11,8 @@ class _MyAccountPageState extends State<MyAccountPage> {
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
         appBar: AppBar(
           backgroundColor: ColorResources.lightblack,
@@ -120,6 +122,8 @@ class _MyAccountPageState extends State<MyAccountPage> {
   }
 
   Widget doctorInfo(BuildContext context) {
+	print("[DEBUG] >>> Entering doctorInfo(context=${context})");
+	print("[DEBUG] <<< Exiting doctorInfo(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.themered,
@@ -164,6 +168,8 @@ class _MyAccountPageState extends State<MyAccountPage> {
   }
 
   speciality(BuildContext context) {
+	print("[DEBUG] >>> Entering speciality(context=${context})");
+	print("[DEBUG] <<< Exiting speciality(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.lightblack,
@@ -178,6 +184,7 @@ class _MyAccountPageState extends State<MyAccountPage> {
                 // do what you need to do when "Click here" gets clicked
                 setState(() {
                   selected = 'Speciality';
+				print("[DEBUG] setState(selected=${selected}): selected → ${selected}");
                 });
               },
               child: Padding(
@@ -251,6 +258,7 @@ class _MyAccountPageState extends State<MyAccountPage> {
                 // do what you need to do when "Click here" gets clicked
                 setState(() {
                   selected = 'V.Consultancy';
+				print("[DEBUG] >>> Entering setState(selected=${selected})");
                 });
               },
               child: Padding(

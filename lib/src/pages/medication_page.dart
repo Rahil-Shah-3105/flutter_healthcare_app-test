@@ -18,13 +18,18 @@ class _MedicationPageState extends State<MedicationPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
+	print("[DEBUG] <<< Exiting initState()");
     super.initState();
     medicineListdata = new List();
+	print("[DEBUG] initState(): medicineListdata → ${medicineListdata}");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorResources.themered,
@@ -51,6 +56,8 @@ class _MedicationPageState extends State<MedicationPage> {
   }
 
   Widget headerpart(BuildContext context) {
+	print("[DEBUG] >>> Entering headerpart(context=${context})");
+	print("[DEBUG] <<< Exiting headerpart(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       color: ColorResources.themered,
@@ -86,6 +93,7 @@ class _MedicationPageState extends State<MedicationPage> {
                 if (result != null) {
                   setState(() {
                     fileName = result.names[0];
+					print("[DEBUG] >>> Entering setState(fileName=${fileName})");
                   });
                 }
               },
@@ -150,6 +158,8 @@ class _MedicationPageState extends State<MedicationPage> {
   }
 
   Widget searchMedicine(BuildContext context) {
+	print("[DEBUG] >>> Entering searchMedicine(context=${context})");
+	print("[DEBUG] <<< Exiting searchMedicine(context=${context})");
     return Column(
       children: [
         Padding(
@@ -181,6 +191,8 @@ class _MedicationPageState extends State<MedicationPage> {
   }
 
   Widget _searchField() {
+	print("[DEBUG] >>> Entering _searchField()");
+	print("[DEBUG] <<< Exiting _searchField()");
     return Container(
       height: 55,
       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -221,6 +233,7 @@ class _MedicationPageState extends State<MedicationPage> {
   }
 
   Widget _medicineList(BuildContext context) {
+	print("[DEBUG] >>> Entering _medicineList(context=${context})");
     return GridView.builder(
         shrinkWrap: true,
         itemCount: medicineListdata.length,
@@ -311,5 +324,6 @@ class _MedicationPageState extends State<MedicationPage> {
             ),
           );
         });
+		print("[DEBUG] <<< Exiting _medicineList(context=${context})");
   }
 }

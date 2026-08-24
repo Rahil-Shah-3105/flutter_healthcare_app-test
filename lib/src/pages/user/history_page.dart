@@ -10,6 +10,8 @@ class HistoryPage extends StatefulWidget {
 class _HistoryPageState extends State<HistoryPage> {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorResources.themered,
@@ -34,6 +36,8 @@ class _HistoryPageState extends State<HistoryPage> {
   }
 
   Widget body(BuildContext context) {
+	print("[DEBUG] >>> Entering body(context=${context})");
+	print("[DEBUG] <<< Exiting body(context=${context})");
     return Container(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height-150,

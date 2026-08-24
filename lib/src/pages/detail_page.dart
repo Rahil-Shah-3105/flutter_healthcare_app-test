@@ -27,12 +27,17 @@ class _DetailPageState extends State<DetailPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     model = widget.doctor;
     super.initState();
+	print("[DEBUG] initState(): model → ${model}");
     availableList = new List();
+	print("[DEBUG] initState(): availableList → ${availableList}");
   }
 
   Widget _appbar() {
+	print("[DEBUG] >>> Entering _appbar()");
+	print("[DEBUG] <<< Exiting _appbar()");
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
@@ -53,8 +58,10 @@ class _DetailPageState extends State<DetailPage> {
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     TextStyle titleStyle = TextStyles.title.copyWith(fontSize: 25).bold;
     if (AppTheme.fullWidth(context) < 393) {
+	print("[DEBUG] build(context=${context}): titleStyle → ${titleStyle}");
       titleStyle = TextStyles.title.copyWith(fontSize: 23).bold;
     }
     doctorViewModel = Provider.of<DoctorViewModel>(context);
@@ -62,6 +69,7 @@ class _DetailPageState extends State<DetailPage> {
       getAvailableTime(widget.doctor.id);
       setState(() {
         isFirst = false;
+		print("[DEBUG] >>> Entering setState(isFirst=${isFirst})");
       });
     }
 
@@ -286,6 +294,7 @@ class _DetailPageState extends State<DetailPage> {
         ),
       ),
     );
+	print("[DEBUG] <<< Exiting build(context=${context})");
   }
 
   Widget showSchduleWidget(
@@ -318,17 +327,21 @@ class _DetailPageState extends State<DetailPage> {
   }
 
   void getAvailableTime(String id) async {
+	print("[DEBUG] >>> Entering getAvailableTime(id=${id})");
     List<Available> availables = await doctorViewModel.getAvailibility(id);
 
+	print("[DEBUG] getAvailableTime(id=${id}): availables → ${availables}");
     if (availables != null) {
       if (availableList != null) {
         availableList.clear();
       }
       for (Available available in availables) {
         availableList.add(available);
+		print("[DEBUG] <<< Exiting getAvailableTime(id=${id})");
       }
       setState(() {
         availableList;
+		print("[DEBUG] >>> Entering setState()");
       });
     }
   }

@@ -17,11 +17,13 @@ class ALlPatientDetails extends StatefulWidget {
 class _ALlPatientDetailsState extends State<ALlPatientDetails> {
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     return Scaffold(
       body: PageView.builder(
         itemCount: widget.appointmentDataList.length,
         controller: PageController(initialPage: widget.index, keepPage: true, viewportFraction: 1),
         itemBuilder: (BuildContext context, int itemIndex) {
+	print("[DEBUG] <<< Exiting build(context=${context})");
           return PatientDetailsPage(widget.appointmentDataList[itemIndex]);
         },
       ),

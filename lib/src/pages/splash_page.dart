@@ -20,13 +20,17 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     getCustomerInfo();
 
     super.initState();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       body: Stack(
         children: <Widget>[
@@ -89,10 +93,12 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   void getCustomerInfo() async {
+	print("[DEBUG] >>> Entering getCustomerInfo()");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     setState(() {
       id = customerInfo.getString('id');
       userType = customerInfo.getString('userType');
+	print("[DEBUG] >>> Entering setState(id=${id})");
     });
     Future.delayed(Duration(seconds: 2)).then((_) {
       if (id != null) {

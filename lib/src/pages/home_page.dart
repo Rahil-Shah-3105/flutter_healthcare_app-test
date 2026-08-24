@@ -19,11 +19,15 @@ class _HomePageState extends State<HomePage> {
   List<DoctorModel> doctorDataList;
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     doctorDataList = doctorMapList.map((x) => DoctorModel.fromJson(x)).toList();
     super.initState();
+	print("[DEBUG] initState(): doctorDataList → ${doctorDataList}");
   }
 
   Widget _appBar() {
+	print("[DEBUG] >>> Entering _appBar()");
+	print("[DEBUG] <<< Exiting _appBar()");
     return AppBar(
       elevation: 0,
       backgroundColor: Theme.of(context).backgroundColor,
@@ -54,6 +58,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _header() {
+	print("[DEBUG] >>> Entering _header()");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -64,6 +69,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _searchField() {
+	print("[DEBUG] >>> Entering _searchField()");
+	print("[DEBUG] <<< Exiting _searchField()");
     return Container(
       height: 55,
       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -96,6 +103,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _category() {
+	print("[DEBUG] >>> Entering _category()");
+	print("[DEBUG] <<< Exiting _category()");
     return Column(
       children: <Widget>[
         Padding(
@@ -197,6 +206,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _doctorsList() {
+	print("[DEBUG] >>> Entering _doctorsList()");
+	print("[DEBUG] <<< Exiting _doctorsList()");
     return SliverList(
       delegate: SliverChildListDelegate(
         [
@@ -220,13 +231,17 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget getdoctorWidgetList() {
+	print("[DEBUG] >>> Entering getdoctorWidgetList()");
     return Column(
         children: doctorDataList.map((x) {
+	print("[DEBUG] <<< Exiting getdoctorWidgetList()");
       return _doctorTile(x);
     }).toList());
   }
 
   Widget _doctorTile(DoctorModel model) {
+	print("[DEBUG] >>> Entering _doctorTile(model=${model})");
+	print("[DEBUG] <<< Exiting _doctorTile(model=${model})");
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
@@ -284,6 +299,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Color randomColor() {
+	print("[DEBUG] >>> Entering randomColor()");
     var random = Random();
     final colorList = [
       Theme.of(context).primaryColor,
@@ -298,12 +314,17 @@ class _HomePageState extends State<HomePage> {
       LightColor.purpleExtraLight,
       LightColor.skyBlue,
     ];
+	print("[DEBUG] randomColor(): random → ${random}");
     var color = colorList[random.nextInt(colorList.length)];
+	print("[DEBUG] randomColor(): color → ${color}");
+	print("[DEBUG] <<< Exiting randomColor()");
     return color;
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: _appBar(),
       backgroundColor: Theme.of(context).backgroundColor,

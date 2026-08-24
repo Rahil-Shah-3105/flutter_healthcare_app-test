@@ -28,15 +28,19 @@ class _ContactInfoState extends State<ContactInfo> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     emergencyList.add('emergency');
     getCustomerInfo(context);
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     authViewModel = Provider.of<AuthViewModel>(context);
+	print("[DEBUG] build(context=${context}): authViewModel → ${authViewModel}");
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(
@@ -59,6 +63,7 @@ class _ContactInfoState extends State<ContactInfo> {
   }
 
   contactBody(BuildContext context) {
+	print("[DEBUG] >>> Entering contactBody(context=${context})");
     return Stack(
       children: [
         SafeArea(
@@ -238,9 +243,11 @@ class _ContactInfoState extends State<ContactInfo> {
         loading(context)
       ],
     );
+	print("[DEBUG] <<< Exiting contactBody(context=${context})");
   }
 
   Widget emergencyWidgetItem(BuildContext context, int index) {
+	print("[DEBUG] >>> Entering emergencyWidgetItem(context=${context},index=${index})");
     return Column(
       children: [
         Align(
@@ -304,18 +311,24 @@ class _ContactInfoState extends State<ContactInfo> {
         Divider()
       ],
     );
+	print("[DEBUG] <<< Exiting emergencyWidgetItem(context=${context},index=${index})");
   }
 
   void getCustomerInfo(BuildContext context) async {
+	print("[DEBUG] >>> Entering getCustomerInfo(context=${context})");
     SharedPreferences customerInfo = await SharedPreferences.getInstance();
     userId = customerInfo.getString('id');
 
+	print("[DEBUG] getCustomerInfo(context=${context}): userId → ${userId}");
+	print("[DEBUG] getCustomerInfo(context=${context}): customerInfo → ${customerInfo}");
     if (userId != null) {
       getContactDetails(context);
     }
+	print("[DEBUG] <<< Exiting getCustomerInfo(context=${context})");
   }
 
   Widget loading(BuildContext context) {
+	print("[DEBUG] >>> Entering loading(context=${context})");
     return isLoading
         ? Container(
             width: MediaQuery.of(context).size.width,
@@ -359,15 +372,18 @@ class _ContactInfoState extends State<ContactInfo> {
 
 
   void showSnakbar(BuildContext context, String message) {
+	print("[DEBUG] >>> Entering showSnakbar(context=${context},message=${message})");
     scaffoldKey.currentState.showSnackBar(new SnackBar(
         backgroundColor: ColorResources.themered,
         content: new Text(
           message,
           style: TextStyle(color: ColorResources.white),
         )));
+		print("[DEBUG] <<< Exiting showSnakbar(context=${context},message=${message})");
   }
 
   saveContact(BuildContext context) async {
+	print("[DEBUG] >>> Entering saveContact(context=${context})");
     setState(() {
       isLoading = true;
     });
@@ -402,15 +418,18 @@ class _ContactInfoState extends State<ContactInfo> {
   }
 
   void getContactDetails(BuildContext context) async {
+	print("[DEBUG] >>> Entering getContactDetails(context=${context})");
     ContactDetails contactDetails =
         await authViewModel.getContactDetails(userId);
 
+	print("[DEBUG] <<< Exiting getContactDetails(context=${context})");
     if (contactDetails != null) {
       setState(() {
         isLoading = false;
         phoneNumberController.text = contactDetails.userphone;
         postalCodeController.text = contactDetails.postcode;
         addressController.text = contactDetails.address;
+		print("[DEBUG] >>> Entering setState(isLoading=${isLoading})");
       });
       for (int i = 0; i < contactDetails.emergencyList.length; i++) {
         emergencyList.add(contactDetails.emergencyList[i].id);
@@ -424,6 +443,7 @@ class _ContactInfoState extends State<ContactInfo> {
           emergencyContactNumber[i].text =
               contactDetails.emergencyList[i].emergencycontactphone;
 
+		print("[DEBUG] >>> Entering setState()");
         });
       }
       setState(() {

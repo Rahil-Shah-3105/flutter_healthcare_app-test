@@ -23,17 +23,21 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   void initState() {
+	print("[DEBUG] >>> Entering initState()");
     // TODO: implement initState
     super.initState();
     setCustomMapPin();
+	print("[DEBUG] <<< Exiting initState()");
   }
 
   @override
   Widget build(BuildContext context) {
+	print("[DEBUG] >>> Entering build(context=${context})");
     CameraPosition _kGooglePlex = CameraPosition(
       target: LatLng(double.parse(widget.subServiceList[0].latitude.toString()), double.parse(widget.subServiceList[0].longitude.toString())),
       zoom: 14.4746,
     );
+	print("[DEBUG] <<< Exiting build(context=${context})");
     return Scaffold(
       appBar: AppBar(
         leading: GestureDetector(
@@ -74,7 +78,10 @@ class _MapScreenState extends State<MapScreen> {
                         markerId: MarkerId('${widget.subServiceList[i].id}'),
                         position: LatLng(double.parse(widget.subServiceList[i].latitude.toString()), double.parse(widget.subServiceList[i].longitude.toString())),
                         icon: BitmapDescriptor.fromBytes(markerIcon)));
+						print("[DEBUG] >>> Entering setState()");
                   });
+				print("[DEBUG] >>> Entering getBytesFromCanvas(width=${width},height=${height},price=${price})");
+				print("[DEBUG] <<< Exiting getBytesFromCanvas(width=${width},height=${height},price=${price})");
                 }
                 _controller.complete(controller);
               },
@@ -86,15 +93,21 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   void setCustomMapPin() async {
+	print("[DEBUG] >>> Entering setCustomMapPin()");
     pinLocationIcon = await BitmapDescriptor.fromAssetImage(
         ImageConfiguration(devicePixelRatio: 4),
         'assets/images/hotel_place_icon.png');
+		print("[DEBUG] setCustomMapPin(): pinLocationIcon → <redacted>");
   }
   Future<Uint8List> getBytesFromCanvas(int width, int height,String price) async {
+	print("[DEBUG] >>> Entering getBytesFromCanvas(width=${width},height=${height},price=${price})");
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
+	print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): canvas → ${canvas}");
     final Paint paint = Paint()..color = ColorResources.themered;
+	print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): paint → ${paint}");
     final Radius radius = Radius.circular(10.0);
+	print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): radius → ${radius}");
     canvas.drawRRect(
         RRect.fromRectAndCorners(
           Rect.fromLTWH(0.0, 0.0, width.toDouble(), height.toDouble()),
@@ -104,7 +117,9 @@ class _MapScreenState extends State<MapScreen> {
           bottomRight: radius,
         ),
         paint);
+		print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): pictureRecorder → ${pictureRecorder}");
     TextPainter painter = TextPainter(textDirection: TextDirection.ltr);
+	print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): painter → ${painter}");
 
     painter.text = TextSpan(
       text: price,
@@ -113,11 +128,14 @@ class _MapScreenState extends State<MapScreen> {
     painter.layout();
     painter.paint(canvas, Offset((width * 0.5) - painter.width * 0.5, (height * 0.5) - painter.height * 0.5));
     final img = await pictureRecorder.endRecording().toImage(width, height);
+	print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): img → ${img}");
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
+	print("[DEBUG] getBytesFromCanvas(width=${width},height=${height},price=${price}): data → ${data}");
     return data.buffer.asUint8List();
   }
 
   void _openCameraOptions(context, SubService subService) {
+	print("[DEBUG] >>> Entering _openCameraOptions(context=${context},subService=${subService})");
     showModalBottomSheet(
         context: context,
         builder: (BuildContext bc) {
@@ -175,6 +193,7 @@ class _MapScreenState extends State<MapScreen> {
             ),
           );
         });
+		print("[DEBUG] <<< Exiting _openCameraOptions(context=${context},subService=${subService})");
   }
 
 }
